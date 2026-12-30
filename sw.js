@@ -1,5 +1,5 @@
 // Network first; saved copy when offline. PDFs, audio and other sites' data are never stored.
-const N='nh-2',CORE=['/','/surahs.json','/quran.json','/i18n.json','/duas.json','/topics.json','/tafsir-index.json','/icon.png'];
+const N='nh-3',CORE=['/','/surahs.json','/quran.json','/i18n.json','/duas.json','/topics.json','/tafsir-index.json','/icon.png','/qw.json','/pages.json','/fonts/amiri-quran.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=N).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!='GET'||q.headers.has('range'))return;

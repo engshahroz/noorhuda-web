@@ -32,7 +32,15 @@ header h1{font-size:clamp(25px,6.5vw,38px);line-height:1.7}
 .msg{text-align:center;min-height:2.2em;font-weight:700;font-size:19px}.note{font-size:14px;color:var(--mute);margin-top:26px}
 .kids{--teal:light-dark(#5b3fa8,#4a3390);--link:light-dark(#5b3fa8,#c5b3ff);--soft:light-dark(#f1ecff,#231a45);--line:light-dark(#d3c6f7,#43357a)}.kids .g{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px}.kids .g b{font-size:50px}.kids .list .n{border-radius:50%}.kids .g button:nth-child(4n+1){background:light-dark(#ffe9ef,#46202d)}.kids .g button:nth-child(4n+2){background:light-dark(#e3f5ff,#133749)}.kids .g button:nth-child(4n+3){background:light-dark(#fff4d3,#43370f)}.kids .g button[aria-pressed=true]{background:var(--sun)}.kids .q button{min-height:140px;font-size:72px}
 @media(prefers-reduced-motion:no-preference){.pop{animation:p .3s}@keyframes p{from{transform:scale(.8)}}}
-</style></head><body>
+:root{--gl:#f2d48c;--bg0:#04161c;--i1:#0a6370;--i2:#7cc7c6;--i3:#07414b;--i4:#fff;--i5:#e9b949}
+:root[data-t]{--gl:#f2d48c;--sun:#e9bd57}
+:root[data-t=noor],:root[data-t=zumurrud],:root[data-t=lail],:root[data-t=arghwan]{color-scheme:dark;--ink:#f1f7f5;--gold:#f2d48c;--sh:0 1px 0 #ffffff0d inset,0 14px 34px #0006;--i4:#0a2226;--i5:#e9bd57}
+:root[data-t=noor]{--bg:#07181c;--bg0:#030d10;--card:#0e272c;--soft:#133239;--line:#214750;--mute:#a3c0bf;--teal:#127682;--link:#84dad5;--h1:#0c3a41;--h2:#07181c;--p1:#14606a;--p2:#08242b;--i1:#5cc7c1;--i2:#c4ece8;--i3:#2f8e8f}
+:root[data-t=zumurrud]{--bg:#061a14;--bg0:#030e0a;--card:#0c2a20;--soft:#12382b;--line:#1f5140;--mute:#a4c5b7;--teal:#127a58;--link:#86dfb8;--h1:#0d3f2f;--h2:#061a14;--p1:#14684b;--p2:#08271d;--i1:#58c795;--i2:#c6efdb;--i3:#2c8f66}
+:root[data-t=lail]{--bg:#0a1026;--bg0:#050815;--card:#141c3b;--soft:#1c274c;--line:#2e3c6c;--mute:#aab5d6;--teal:#3e5cc6;--link:#afc0ff;--h1:#1b2856;--h2:#0a1026;--p1:#2b3f92;--p2:#111a3d;--i1:#8aa4ff;--i2:#d7dfff;--i3:#5468c0}
+:root[data-t=arghwan]{--bg:#190d1e;--bg0:#0d0610;--card:#28172f;--soft:#382142;--line:#523460;--mute:#c9b2d1;--teal:#8a479f;--link:#e8bdf4;--h1:#432250;--h2:#190d1e;--p1:#66317a;--p2:#28132f;--i1:#d18ee4;--i2:#f1d9f8;--i3:#9355a6}
+:root[data-t=subh]{color-scheme:light;--bg:#f5f9f8;--bg0:#052b33;--card:#fff;--ink:#0b2529;--soft:#e3f1ef;--line:#cbdedc;--mute:#4b666c;--teal:#0a6370;--link:#0a6370;--h1:#0a6370;--h2:#063f4b;--p1:#0c6975;--p2:#062f45;--gold:#8a5d08;--i5:#e9b949}
+body{background:var(--bg)}</style><script>try{document.documentElement.dataset.t=JSON.parse(localStorage.noor||"{}").th||"noor"}catch(e){document.documentElement.dataset.t="noor"}</script></head><body>
 <header><div><div class="top"><a href="./" id="home"></a><select id="lg" aria-label="Language"><option value="ur">اردو</option><option value="en">English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="id">Indonesia</option></select></div><h1 id="ti"></h1><div class="who"><button id="wA"></button><button id="wK"></button></div><div class="bar"><i id="pb"></i></div><p id="pt"></p></div></header>
 <main id="m"></main>
 <script>

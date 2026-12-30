@@ -1,4 +1,0 @@
-<!DOCTYPE html><meta charset=utf-8><title>t</title><pre id=o></pre><script>
-const o=document.getElementById('o'),L=['https://d1.islamhouse.com/data/ur/ih_books/single/risala_ur_sifat_alomrah_harmain.pdf','https://d1.islamhouse.com/data/en/ih_books/single/en-01-principal-hadiths-covering.pdf'];
-(async()=>{for(const u of L)for(const h of [{},{Range:'bytes=0-1023'}]){try{const c=new AbortController,r=await fetch(u,{headers:h,signal:c.signal});o.textContent+=u.slice(-30)+' '+JSON.stringify(h)+' '+r.status+' '+r.type+' '+[...r.headers].map(x=>x.join(':')).join(' | ')+'\n';c.abort()}catch(e){o.textContent+=u.slice(-30)+' '+JSON.stringify(h)+' ERR '+e+'\n'}}o.textContent+='DONE'})()
-</script>

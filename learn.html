@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Learn to read the Quran"><meta property="og:description" content="From the first letter, for adults and kids"><meta property="og:type" content="website"><meta property="og:url" content="https://engshahroz.github.io/noorhuda-web/learn.html"><meta property="og:image" content="https://engshahroz.github.io/noorhuda-web/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="icon.png"><title>Noor Huda: Learn to read the Quran</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#061a20);--ink:light-dark(#08262d,#e9f4f4);--mute:light-dark(#4b666c,#9dbabd);--teal:light-dark(#0a6370,#0c4f5a);--link:light-dark(#0a6370,#6fd3dc);--soft:light-dark(#e6f4f4,#0d2c34);--line:light-dark(#bcd9da,#1d454e);--sun:#ffbe3d}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:40px;overflow-x:clip}
+html[lang=ur] body{font-family:"Noto Nastaliq Urdu",serif;line-height:2.15}html[lang=ar] body{font-family:"Noto Naskh Arabic",serif;line-height:1.9}
+h1,h2,h3,p{margin:0}button,select{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header{background:var(--teal);color:#fff}header>div,main{max-width:900px;margin:auto;padding:12px 16px}
+.top{display:flex;align-items:center;gap:10px}.top a{color:#fff;min-height:44px;display:flex;align-items:center;margin-inline-end:auto}
+.top select{height:44px;font:16px system-ui;background:#ffffff1f;border:1px solid #ffffff66;border-radius:99px;padding:0 10px;max-width:130px}.top option{color:#08262d;background:#fff}
+header h1{font-size:clamp(25px,6.5vw,38px);line-height:1.7}
+.who{display:flex;gap:8px;margin:10px 0 8px}.who button{flex:1;min-height:52px;border-radius:14px;border:2px solid #ffffff66;background:none;font-weight:700;padding:0 8px}.who [aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#241900}
+.bar{height:10px;border-radius:9px;background:#ffffff33;overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:var(--sun);width:0}
+.list{display:grid;gap:10px;margin-top:8px}.list button{display:flex;align-items:center;gap:14px;text-align:start;border:1px solid var(--line);border-radius:18px;background:var(--bg);padding:10px 14px;min-height:76px;width:100%}
+.list .n{flex:none;width:54px;height:54px;border-radius:16px;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 27px/1 Amiri,serif}.list button.ok .n{background:#2c8c5a}.list b{display:block}.list small{color:var(--mute);font-size:14px}.list .t{flex:1}
+.ar{font-family:"Amiri Quran",Amiri,"Noto Naskh Arabic",serif;direction:rtl;line-height:2.1}
+.back{border:0;background:none;color:var(--link);min-height:44px;padding:0;text-decoration:underline}
+.say{color:var(--mute);max-width:62ch;margin:4px 0 14px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:9px;direction:rtl}
+.g button{border:1px solid var(--line);background:var(--soft);border-radius:16px;padding:4px 2px 8px;display:grid;justify-items:center}.g button[aria-pressed=true]{background:var(--sun);color:#241900;border-color:var(--sun)}
+.g b{font:400 36px/1.75 "Amiri Quran",Amiri,serif}.g small{font:13px/1.3 system-ui;direction:ltr}
+.card{border-radius:22px;background:var(--soft);padding:16px;margin:0 0 16px;text-align:center}.card .big{font-size:clamp(70px,22vw,120px);line-height:1.6}
+.card h3{font-size:22px}.forms{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;direction:rtl;margin-top:10px}.forms div{background:var(--bg);border-radius:12px;padding:4px}.forms b{display:block;font:400 34px/1.8 Amiri,serif}.forms small{font-size:12px;color:var(--mute);display:block;line-height:1.7}
+.btn{min-height:48px;border:0;border-radius:99px;background:var(--teal);color:#fff;padding:0 22px;font-weight:700}.btn.alt{background:none;border:2px solid var(--teal);color:var(--link)}.act{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.chips button{min-height:46px;border-radius:99px;border:1px solid var(--line);background:var(--bg);padding:0 14px}.chips [aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.slots{display:flex;justify-content:center;gap:8px;direction:rtl;margin:10px 0;flex-wrap:wrap}.slots button,.slots span{min-width:58px;height:66px;border-radius:14px;border:2px dashed var(--line);display:grid;place-items:center;font:400 32px/1 Amiri,serif;background:var(--bg)}.slots button{border-style:solid}.slots button:disabled{opacity:.25}
+.words{display:flex;flex-wrap:wrap;gap:10px;direction:rtl;margin:10px 0}.words>div{background:var(--soft);border-radius:14px;padding:4px 12px 8px;text-align:center}.words b{display:block;font-weight:400;font-size:29px}.words i{display:block;font:italic 13px/1.5 system-ui;direction:ltr;color:var(--mute)}.words span{font-size:15px;display:block}
+.ay{border-top:1px solid var(--line);padding:14px 0}.ay p{margin-top:4px}
+.q{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;direction:rtl}.q button{min-height:112px;border-radius:20px;border:2px solid var(--line);background:var(--soft);font:400 54px/1.5 Amiri,serif}.q .y{background:#2c8c5a;color:#fff;border-color:#2c8c5a}.q .x{background:#b3402e;color:#fff;border-color:#b3402e}
+.msg{text-align:center;min-height:2.2em;font-weight:700;font-size:19px}.note{font-size:14px;color:var(--mute);margin-top:26px}
+.kids{--teal:light-dark(#5b3fa8,#4a3390);--link:light-dark(#5b3fa8,#c5b3ff);--soft:light-dark(#f1ecff,#231a45);--line:light-dark(#d3c6f7,#43357a)}.kids .g{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px}.kids .g b{font-size:50px}.kids .list .n{border-radius:50%}.kids .g button:nth-child(4n+1){background:light-dark(#ffe9ef,#46202d)}.kids .g button:nth-child(4n+2){background:light-dark(#e3f5ff,#133749)}.kids .g button:nth-child(4n+3){background:light-dark(#fff4d3,#43370f)}.kids .g button[aria-pressed=true]{background:var(--sun)}.kids .q button{min-height:140px;font-size:72px}
+@media(prefers-reduced-motion:no-preference){.pop{animation:p .3s}@keyframes p{from{transform:scale(.8)}}}
+</style></head><body>
+<header><div><div class="top"><a href="./" id="home"></a><select id="lg" aria-label="Language"><option value="ur">اردو</option><option value="en">English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="id">Indonesia</option></select></div><h1 id="ti"></h1><div class="who"><button id="wA"></button><button id="wK"></button></div><div class="bar"><i id="pb"></i></div><p id="pt"></p></div></header>
+<main id="m"></main>
+<script>
+{const $=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const LG=['ur','en','ar','hi','bn','id'];
+const T={
+home:['نور ہدیٰ پر واپس','Back to Noor Huda','العودة إلى نور هدى','नूर हुदा पर वापस','নূর হুদায় ফিরুন','Kembali ke Noor Huda'],
+ti:['قرآن پڑھنا سیکھیں','Learn to read the Quran','تعلّم قراءة القرآن','क़ुरआन पढ़ना सीखें','কুরআন পড়া শিখুন','Belajar membaca Al-Qur\'an'],
+ad:['بڑوں کے لیے','Adults','للكبار','बड़ों के लिए','বড়দের জন্য','Dewasa'],
+kd:['بچوں کے لیے','Kids','للأطفال','बच्चों के लिए','শিশুদের জন্য','Anak-anak'],
+pr:['{b} میں سے {a} سبق مکمل','{a} of {b} lessons done','اكتمل {a} من {b} دروس','{b} में से {a} सबक़ पूरे','{b}টির মধ্যে {a}টি পাঠ শেষ','{a} dari {b} pelajaran selesai'],
+all:['سب سبق','All lessons','كل الدروس','सभी सबक़','সব পাঠ','Semua pelajaran'],
+done:['یہ سبق ہو گیا','I finished this lesson','أنهيت هذا الدرس','यह सबक़ पूरा हुआ','এই পাঠ শেষ','Pelajaran ini selesai'],
+next:['اگلا','Next','التالي','अगला','পরেরটি','Berikutnya'],
+hear:['آواز سنیں','Hear it','استمع','आवाज़ सुनें','শুনুন','Dengarkan'],
+stop:['روکیں','Stop','إيقاف','रोकें','থামান','Berhenti'],
+again:['دوبارہ','Again','مرة أخرى','दोबारा','আবার','Ulangi'],
+l1:['عربی کے حروف','The Arabic letters','الحروف العربية','अरबी के हुरूफ़','আরবি হরফ','Huruf Arab'],
+s1:['حرف دبائیں: اس کا نام، آواز کی جگہ اور چار شکلیں دیکھیں۔ عربی دائیں سے بائیں پڑھی جاتی ہے۔','Tap a letter to see its name, where its sound comes from and its four shapes. Arabic is read from right to left.','اضغط على حرف لترى اسمه ومخرجه وأشكاله الأربعة. تُقرأ العربية من اليمين إلى اليسار.','हर्फ़ दबाएँ: उसका नाम, आवाज़ की जगह और चार शक्लें देखें। अरबी दाएँ से बाएँ पढ़ी जाती है।','হরফে চাপ দিন: নাম, উচ্চারণের স্থান ও চারটি রূপ দেখুন। আরবি ডান থেকে বামে পড়া হয়।','Ketuk huruf untuk melihat nama, tempat keluarnya suara, dan empat bentuknya. Bahasa Arab dibaca dari kanan ke kiri.'],
+l2:['حروف کو ملانا','Joining letters','وصل الحروف','हुरूफ़ को मिलाना','হরফ জোড়া লাগানো','Menyambung huruf'],
+s2:['حروف مل کر لفظ بناتے ہیں اور ان کی شکل بدل جاتی ہے۔ چھ حروف ا د ذ ر ز و اپنے بعد والے حرف سے نہیں ملتے۔ حروف کو صحیح ترتیب سے دبائیں۔','Letters change shape when they join into a word. Six letters, ا د ذ ر ز و, never join to the letter after them. Tap the letters in the right order.','تتغير أشكال الحروف عند وصلها. ستة أحرف ا د ذ ر ز و لا تتصل بما بعدها. اضغط الحروف بالترتيب الصحيح.','हुरूफ़ मिलकर लफ़्ज़ बनाते हैं और उनकी शक्ल बदल जाती है। छह हुरूफ़ ا د ذ ر ز و अपने बाद वाले से नहीं मिलते। हुरूफ़ सही क्रम में दबाएँ।','হরফ জুড়ে শব্দ হলে রূপ বদলে যায়। ছয়টি হরফ ا د ذ ر ز و পরের হরফের সঙ্গে জোড়ে না। হরফগুলো সঠিক ক্রমে চাপুন।','Bentuk huruf berubah saat disambung. Enam huruf ا د ذ ر ز و tidak pernah bersambung dengan huruf sesudahnya. Ketuk huruf dengan urutan yang benar.'],
+l3:['زبر، زیر، پیش','Short vowels','الحركات القصيرة','ज़बर, ज़ेर, पेश','যবর, যের, পেশ','Fathah, kasrah, dammah'],
+s3:['زبر اوپر ہو تو "اَ"، زیر نیچے ہو تو "اِ"، پیش ہو تو "اُ" کی چھوٹی آواز۔','A mark above gives a short "a", a mark below a short "i", and a small و above a short "u".','الفتحة فوق الحرف، والكسرة تحته، والضمة فوقه، وكلها أصوات قصيرة.','ज़बर ऊपर हो तो "अ", ज़ेर नीचे हो तो "इ", पेश हो तो "उ" की छोटी आवाज़।','উপরে যবর হলে ছোট "আ", নিচে যের হলে ছোট "ই", পেশ হলে ছোট "উ"।','Fathah di atas berbunyi "a" pendek, kasrah di bawah "i" pendek, dammah di atas "u" pendek.'],
+l4:['لمبی آوازیں (مد)','Long vowels','حروف المد','लंबी आवाज़ें (मद)','দীর্ঘ স্বর (মাদ)','Bacaan panjang (mad)'],
+s4:['زبر کے بعد ا، زیر کے بعد ي، پیش کے بعد و آئے تو آواز دو گنی لمبی کریں۔','When ا follows a fatha, ي a kasra, or و a damma, hold the sound twice as long.','إذا جاءت الألف بعد فتح أو الياء بعد كسر أو الواو بعد ضم، نمدّ الصوت حركتين.','ज़बर के बाद ا, ज़ेर के बाद ي, पेश के बाद و आए तो आवाज़ दुगनी लंबी करें।','যবরের পরে ا, যেরের পরে ي, পেশের পরে و এলে দ্বিগুণ টেনে পড়ুন।','Jika ا sesudah fathah, ي sesudah kasrah, atau و sesudah dammah, panjangkan dua harakat.'],
+l5:['دو زبر، دو زیر، دو پیش','Tanween','التنوين','दो ज़बर, दो ज़ेर, दो पेश','তানভীন','Tanwin'],
+s5:['نشان دو بار آئے تو آخر میں "ن" کی آواز لگتی ہے۔','When the mark is doubled, add an "n" sound at the end.','إذا تكررت الحركة نُطقت نون ساكنة في آخرها.','निशान दो बार आए तो आख़िर में "न" की आवाज़ लगती है।','চিহ্ন দুইবার এলে শেষে "ন" ধ্বনি যোগ হয়।','Jika tandanya dobel, tambahkan bunyi "n" di akhir.'],
+l6:['جزم اور تشدید','Sukoon and shadda','السكون والشدة','जज़्म और तश्दीद','সুকুন ও তাশদীদ','Sukun dan tasydid'],
+s6:['جزم والا حرف پچھلے حرف سے مل کر رک جاتا ہے۔ تشدید والا حرف دو بار پڑھا جاتا ہے۔','A letter with sukoon has no vowel and closes the sound before it. A letter with shadda is read twice.','الحرف الساكن بلا حركة ويُنطق مع ما قبله. والحرف المشدد يُنطق مرتين.','जज़्म वाला हर्फ़ पिछले हर्फ़ से मिलकर रुकता है। तश्दीद वाला हर्फ़ दो बार पढ़ा जाता है।','সুকুনযুক্ত হরফ আগের হরফের সঙ্গে মিলে থামে। তাশদীদযুক্ত হরফ দুইবার পড়া হয়।','Huruf bersukun tidak berharakat dan menutup bunyi sebelumnya. Huruf bertasydid dibaca dua kali.'],
+l7:['سورۃ الفاتحہ لفظ بہ لفظ','Al-Fatihah word by word','الفاتحة كلمة كلمة','सूरह फ़ातिहा लफ़्ज़ दर लफ़्ज़','সূরা ফাতিহা শব্দে শব্দে','Al-Fatihah kata demi kata'],
+s7:['پہلے ہر لفظ آہستہ پڑھیں، پھر قاری کے ساتھ پوری آیت دہرائیں۔','Read each word slowly, then repeat the whole ayah after the reciter.','اقرأ كل كلمة ببطء ثم ردّد الآية بعد القارئ.','पहले हर लफ़्ज़ धीरे पढ़ें, फिर क़ारी के बाद पूरी आयत दोहराएँ।','প্রথমে প্রতিটি শব্দ ধীরে পড়ুন, তারপর ক্বারীর পরে পুরো আয়াত বলুন।','Baca tiap kata perlahan, lalu ulangi seluruh ayat setelah qari.'],
+l8:['چھوٹی سورتیں','Short surahs','قصار السور','छोटी सूरतें','ছোট সূরা','Surah pendek'],
+s8:['ایک آیت سنیں، پھر خود پڑھیں۔ یاد ہونے تک دہرائیں۔','Listen to one ayah, then read it yourself. Repeat until you know it.','استمع إلى آية ثم اقرأها بنفسك وكرّر حتى تحفظها.','एक आयत सुनें, फिर ख़ुद पढ़ें। याद होने तक दोहराएँ।','একটি আয়াত শুনুন, তারপর নিজে পড়ুন। মুখস্থ না হওয়া পর্যন্ত বলুন।','Dengarkan satu ayat, lalu baca sendiri. Ulangi sampai hafal.'],
+l9:['حروف کا کھیل','Letter game','لعبة الحروف','हुरूफ़ का खेल','হরফের খেলা','Permainan huruf'],
+s9:['صحیح حرف چنیں۔ دس سوال ہیں۔','Choose the right letter. There are ten questions.','اختر الحرف الصحيح. عشرة أسئلة.','सही हर्फ़ चुनें। दस सवाल हैं।','সঠিক হরফ বেছে নিন। দশটি প্রশ্ন।','Pilih huruf yang benar. Ada sepuluh soal.'],
+fm:['اکیلا|شروع میں|درمیان میں|آخر میں','Alone|Start|Middle|End','منفرد|أول|وسط|آخر','अकेला|शुरू|बीच|आख़िर','একা|শুরু|মাঝে|শেষ','Tunggal|Awal|Tengah|Akhir'],
+nj:['یہ حرف اپنے بعد والے حرف سے نہیں ملتا۔','This letter does not join to the one after it.','هذا الحرف لا يتصل بما بعده.','यह हर्फ़ अपने बाद वाले से नहीं मिलता।','এই হরফ পরেরটির সঙ্গে জোড়ে না।','Huruf ini tidak bersambung dengan huruf sesudahnya.'],
+mk:['گلا|زبان|دانت اور زبان کی نوک|ہونٹ|منہ کا خالی حصہ','Throat|Tongue|Tongue tip and teeth|Lips|Open mouth','الحلق|اللسان|طرف اللسان والأسنان|الشفتان|الجوف','गला|ज़बान|ज़बान की नोक और दाँत|होंठ|मुँह का ख़ाली हिस्सा','কণ্ঠ|জিহ্বা|জিহ্বার ডগা ও দাঁত|ঠোঁট|মুখের খালি অংশ','Tenggorokan|Lidah|Ujung lidah dan gigi|Bibir|Rongga mulut'],
+ok:['شاباش!','Well done!','أحسنت!','शाबाश!','শাবাশ!','Bagus!'],
+no:['کوئی بات نہیں، دوبارہ دیکھیں۔','Not quite, look again.','حاول مرة أخرى.','कोई बात नहीं, दोबारा देखें।','আবার দেখুন।','Belum tepat, coba lagi.'],
+sc:['10 میں سے {a} صحیح','{a} of 10 correct','{a} من 10 صحيحة','10 में से {a} सही','১০টির মধ্যে {a}টি সঠিক','{a} dari 10 benar'],
+fd:['یہ حرف ڈھونڈیں:','Find this letter:','ابحث عن الحرف:','यह हर्फ़ ढूँढें:','এই হরফ খুঁজুন:','Cari huruf ini:'],
+nt:['حروف اور لفظوں کی آواز آپ کے فون کی کمپیوٹر آواز ہے۔ آیات قاری محمود خلیل الحصری کی آواز میں ہیں۔ صحیح مخرج کے لیے استاد کو سنانا ضروری ہے۔','Letters and words use your device\'s computer voice. Ayahs are recited by Mahmoud Khalil Al-Husary. Recite to a teacher to get the sounds exactly right.','أصوات الحروف والكلمات من صوت جهازك الآلي، والآيات بصوت الشيخ محمود خليل الحصري. اقرأ على معلّم لإتقان المخارج.','हुरूफ़ और लफ़्ज़ों की आवाज़ आपके फ़ोन की कंप्यूटर आवाज़ है। आयतें क़ारी महमूद ख़लील अल-हुसरी की आवाज़ में हैं। सही मख़रज के लिए उस्ताद को सुनाएँ।','হরফ ও শব্দের শব্দ আপনার ফোনের কম্পিউটার কণ্ঠ। আয়াত ক্বারী মাহমুদ খলিল আল-হুসারীর কণ্ঠে। সঠিক মাখরাজের জন্য শিক্ষককে শোনান।','Suara huruf dan kata memakai suara komputer perangkat Anda. Ayat dibaca Mahmoud Khalil Al-Husary. Setorkan bacaan kepada guru agar makhrajnya tepat.'],
+nv:['اس فون میں عربی کی کمپیوٹر آواز نہیں ہے، اس لیے حروف کی آواز نہیں آئے گی۔ آیات کی تلاوت چلے گی۔','This device has no Arabic computer voice, so letters are silent. Ayah recitation still works.','لا يوجد صوت عربي في هذا الجهاز، فلن تُسمع الحروف. تعمل تلاوة الآيات.','इस फ़ोन में अरबी कंप्यूटर आवाज़ नहीं है, इसलिए हुरूफ़ की आवाज़ नहीं आएगी। आयतों की तिलावत चलेगी।','এই ফোনে আরবি কম্পিউটার কণ্ঠ নেই, তাই হরফ শোনা যাবে না। আয়াতের তিলাওয়াত চলবে।','Perangkat ini tidak punya suara Arab, jadi huruf tidak berbunyi. Bacaan ayat tetap bisa diputar.'],
+er:['آواز نہیں چل سکی۔ انٹرنیٹ دیکھیں۔','The audio did not play. Check your internet.','تعذّر تشغيل الصوت. تحقق من الإنترنت.','आवाज़ नहीं चली। इंटरनेट देखें।','শব্দ চলেনি। ইন্টারনেট দেখুন।','Audio gagal diputar. Periksa internet.']};
+const V={a:['زبر','Fatha','الفتحة','ज़बर','যবর','Fathah'],i:['زیر','Kasra','الكسرة','ज़ेर','যের','Kasrah'],u:['پیش','Damma','الضمة','पेश','পেশ','Dammah'],
+an:['دو زبر','Double fatha','تنوين الفتح','दो ज़बर','দুই যবর','Fathatain'],in:['دو زیر','Double kasra','تنوين الكسر','दो ज़ेर','দুই যের','Kasratain'],un:['دو پیش','Double damma','تنوين الضم','दो पेश','দুই পেশ','Dammatain'],
+sk:['جزم','Sukoon','السكون','जज़्म','সুকুন','Sukun'],sh:['تشدید','Shadda','الشدة','तश्दीद','তাশদীদ','Tasydid']};
+/* letter | Latin name | Urdu name | sound | place 0-4 | joins onward */
+const L=`ا|Alif|الف|ā|4|0
+ب|Ba|با|b|3|1
+ت|Ta|تا|t|2|1
+ث|Tha|ثا|th|2|1
+ج|Jeem|جیم|j|1|1
+ح|Ḥa|حا|ḥ|0|1
+خ|Kha|خا|kh|0|1
+د|Dal|دال|d|2|0
+ذ|Dhal|ذال|dh|2|0
+ر|Ra|را|r|1|0
+ز|Zay|زا|z|2|0
+س|Seen|سین|s|2|1
+ش|Sheen|شین|sh|1|1
+ص|Ṣad|صاد|ṣ|2|1
+ض|Ḍad|ضاد|ḍ|1|1
+ط|Ṭa|طا|ṭ|2|1
+ظ|Ẓa|ظا|ẓ|2|1
+ع|ʿAyn|عین|ʿ|0|1
+غ|Ghayn|غین|gh|0|1
+ف|Fa|فا|f|3|1
+ق|Qaf|قاف|q|1|1
+ك|Kaf|کاف|k|1|1
+ل|Lam|لام|l|1|1
+م|Meem|میم|m|3|1
+ن|Noon|نون|n|1|1
+ه|Ha|ہا|h|0|1
+و|Waw|واؤ|w|3|0
+ي|Ya|یا|y|1|1
+ء|Hamza|ہمزہ|ʾ|0|0`.split('\n').map(x=>{const[c,n,u,s,p,j]=x.split('|');return{c,n,u,s,p:+p,j:+j}});
+const AN={'ا':'ألف','ب':'باء','ت':'تاء','ث':'ثاء','ج':'جيم','ح':'حاء','خ':'خاء','د':'دال','ذ':'ذال','ر':'راء','ز':'زاي','س':'سين','ش':'شين','ص':'صاد','ض':'ضاد','ط':'طاء','ظ':'ظاء','ع':'عين','غ':'غين','ف':'فاء','ق':'قاف','ك':'كاف','ل':'لام','م':'ميم','ن':'نون','ه':'هاء','و':'واو','ي':'ياء','ء':'همزة'};
+/* word | letters | Latin | picture | ur en ar hi bn id */
+const W=`قَلَمٌ|قَ لَ مٌ|qalamun|✏️|قلم|pen|أداة الكتابة|क़लम|কলম|pena
+قَمَرٌ|قَ مَ رٌ|qamarun|🌙|چاند|moon|كوكب الليل|चाँद|চাঁদ|bulan
+شَمْسٌ|شَ مْ سٌ|shamsun|☀️|سورج|sun|نجم النهار|सूरज|সূর্য|matahari
+بَيْتٌ|بَ يْ تٌ|baytun|🏠|گھر|house|المسكن|घर|ঘর|rumah
+كِتَابٌ|كِ تَ ا بٌ|kitābun|📖|کتاب|book|ما يُقرأ|किताब|বই|buku
+نُورٌ|نُ و رٌ|nūrun|💡|روشنی|light|الضياء|रोशनी|আলো|cahaya
+مَاءٌ|مَ ا ءٌ|māʾun|💧|پانی|water|ما نشربه|पानी|পানি|air
+أَرْضٌ|أَ رْ ضٌ|arḍun|🌍|زمین|earth|موطن الناس|ज़मीन|পৃথিবী|bumi
+جَنَّةٌ|جَ نَّ ةٌ|jannatun|🌳|باغ، جنت|garden|البستان|बाग़, जन्नत|বাগান, জান্নাত|taman, surga
+رَبٌّ|رَ بٌّ|rabbun|🤲|رب، پالنے والا|Lord|المالك المربي|रब, पालने वाला|রব, পালনকর্তা|Tuhan`.split('\n').map(x=>{const p=x.split('|');return{w:p[0],l:p[1].split(' '),r:p[2],e:p[3],t:p.slice(4)}});
+const F={1:{r:'bismi|llāhi|r-raḥmāni|r-raḥīm|al-ḥamdu|lillāhi|rabbi|l-ʿālamīn|ar-raḥmāni|r-raḥīm|māliki|yawmi|d-dīn|iyyāka|naʿbudu|wa-iyyāka|nastaʿīn|ihdinā|ṣ-ṣirāṭa|l-mustaqīm|ṣirāṭa|lladhīna|anʿamta|ʿalayhim|ghayri|l-maghḍūbi|ʿalayhim|wa-lā|ḍ-ḍāllīn',
+ur:'نام سے|اللہ کے|بہت مہربان|نہایت رحم والا|سب تعریف|اللہ کے لیے|رب|سب جہانوں کا|بہت مہربان|نہایت رحم والا|مالک|دن کا|بدلے کے|تیری ہی|ہم عبادت کرتے ہیں|اور تجھ ہی سے|ہم مدد مانگتے ہیں|ہمیں دکھا|راستہ|سیدھا|راستہ|ان لوگوں کا|تو نے انعام کیا|جن پر|نہ کہ|غضب ہوا|جن پر|اور نہ|بھٹکے ہوئے',
+en:'In the name|of Allah|the Most Gracious|the Most Merciful|All praise|is for Allah|Lord|of all worlds|the Most Gracious|the Most Merciful|Master|of the Day|of Judgement|You alone|we worship|and You alone|we ask for help|Guide us|to the path|the straight|the path|of those|You have blessed|upon them|not|of those who earned anger|upon them|nor|of those who went astray',
+hi:'नाम से|अल्लाह के|बहुत मेहरबान|निहायत रहम वाला|सब तारीफ़|अल्लाह के लिए|रब|सब जहानों का|बहुत मेहरबान|निहायत रहम वाला|मालिक|दिन का|बदले के|तेरी ही|हम इबादत करते हैं|और तुझ ही से|हम मदद माँगते हैं|हमें दिखा|रास्ता|सीधा|रास्ता|उन लोगों का|तूने इनाम किया|जिन पर|न कि|ग़ज़ब हुआ|जिन पर|और न|भटके हुए',
+bn:'নামে|আল্লাহর|পরম করুণাময়|অতি দয়ালু|সকল প্রশংসা|আল্লাহর জন্য|রব|সকল জগতের|পরম করুণাময়|অতি দয়ালু|মালিক|দিনের|বিচারের|শুধু আপনারই|আমরা ইবাদত করি|এবং শুধু আপনারই কাছে|আমরা সাহায্য চাই|আমাদের দেখান|পথ|সরল|পথ|তাদের যাদের|আপনি অনুগ্রহ করেছেন|তাদের উপর|নয়|গজবপ্রাপ্তদের|তাদের উপর|এবং নয়|পথভ্রষ্টদের',
+id:'dengan nama|Allah|Maha Pengasih|Maha Penyayang|segala puji|bagi Allah|Tuhan|seluruh alam|Maha Pengasih|Maha Penyayang|Pemilik|hari|pembalasan|hanya kepada-Mu|kami menyembah|dan hanya kepada-Mu|kami mohon pertolongan|tunjukilah kami|jalan|yang lurus|jalan|orang-orang yang|Engkau beri nikmat|kepada mereka|bukan|mereka yang dimurkai|atas mereka|dan bukan pula|mereka yang sesat'}};
+const N={1:'الفاتحة',103:'العصر',108:'الكوثر',110:'النصر',112:'الإخلاص',113:'الفلق',114:'الناس'};
+let S={};try{S=JSON.parse(localStorage.noorLearn||'{}')}catch{}let M={};try{M=JSON.parse(localStorage.noor||'{}')}catch{}
+S.d??={};const save=()=>{try{localStorage.noorLearn=JSON.stringify(S)}catch{}};
+const tz=Intl.DateTimeFormat().resolvedOptions().timeZone,nl=(navigator.languages||[]).map(x=>x.slice(0,2)).find(x=>x!='en'&&LG.includes(x));
+let U=M.ui||S.ui||nl||(/Karachi/.test(tz)?'ur':/Dhaka/.test(tz)?'bn':/Kolkata|Calcutta/.test(tz)?'hi':/Jakarta|Makassar|Pontianak|Jayapura/.test(tz)?'id':'en');if(!LG.includes(U))U='en';
+const t=(k,o)=>{let s=(T[k]||V[k])[LG.indexOf(U)];for(const x in o||{})s=s.replace('{'+x+'}',o[x]);return s};
+let voice=null;const SY=window.speechSynthesis,vo=()=>{if(SY)voice=SY.getVoices().find(v=>/^ar/i.test(v.lang))||null;document.querySelectorAll('.tts').forEach(b=>b.hidden=!voice);const n=$('nt');if(n)n.textContent=voice?t('nt'):t('nv')};if(SY)SY.onvoiceschanged=vo;
+const say=x=>{if(!voice)return;SY.cancel();const u=new SpeechSynthesisUtterance(x);u.voice=voice;u.lang=voice.lang;u.rate=.7;SY.speak(u)};
+const au=new Audio;let ab=null;const off=()=>{au.pause();if(ab){ab.textContent=t('hear');ab=null}};au.onended=off;
+const ayah=(s,a,b)=>{if(ab==b)return off();off();ab=b;b.textContent=t('stop');const p=n=>String(n).padStart(3,'0');au.src='https://everyayah.com/data/Husary_Muallim_128kbps/'+p(s)+p(a)+'.mp3';au.play().catch(e=>{if(e.name!='AbortError'&&ab==b){off();b.after(E('p','say',t('er')))}})};
+const btn=(c,x,f)=>{const b=E('button',c,x);b.type='button';b.onclick=()=>f(b);return b};
+const nm=l=>U=='ur'?l.u:U=='ar'?AN[l.c]:l.n;
+const HB={a:'أ',i:'إ',u:'أ'};const base=(l,m)=>l.c=='ا'||l.c=='ء'?(/^i/.test(m)?'إ':'أ'):l.c;const C=l=>l.c=='ا'||l.c=='ء'?'':l.s;
+const MK={a:'\u064E',i:'\u0650',u:'\u064F',an:'\u064B',in:'\u064D',un:'\u064C'};
+const LS=[
+{i:'ا ب',k:1,f(o){const c=E('div','card');o.append(c);const g=E('div','g');o.append(g);const sh=(l,b)=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));const z='ـ',f=t('fm').split('|'),fr=l.c=='ء'?[l.c,l.c,l.c,l.c]:[l.c,l.j?l.c+z:l.c,l.j?z+l.c+z:z+l.c,z+l.c];c.replaceChildren(E('div','ar big pop',l.c),E('h3','',nm(l)+(U=='ur'||U=='ar'?'':'  ('+l.s+')')),E('p','',t('mk').split('|')[l.p]));const d=E('div','forms');fr.forEach((x,i)=>{const e=E('div');e.append(E('b','',x),E('small','',f[i]));d.append(e)});c.append(d);if(!l.j)c.append(E('p','say',t('nj')));const a=E('div','act');const h=btn('btn tts',t('hear'),()=>say(AN[l.c]));h.hidden=!voice;a.append(h);c.append(a)};L.forEach((l,i)=>{const b=btn('','',x=>{sh(l,x);say(AN[l.c]);if(c.getBoundingClientRect().top<0)c.scrollIntoView({block:'start'})});b.append(E('b','',l.c),E('small','',l.n));b.setAttribute('aria-label',nm(l));g.append(b);if(!i)sh(l,b)})}},
+{i:'بـت',k:2,f(o){let n=0;const c=E('div','card');o.append(c);const go=()=>{const w=W[n],pos=[];let k=0;const top=E('div','slots'),pool=E('div','slots'),m=E('p','msg'),r=E('div');w.l.forEach(()=>top.append(E('span')));w.l.map((x,i)=>({x,i,z:Math.random()})).sort((a,b)=>a.z-b.z).forEach(q=>{const b=btn('',q.x,()=>{if(w.l[k]==q.x){top.children[k].textContent=q.x;b.disabled=true;k++;m.textContent='';if(k==w.l.length){r.replaceChildren(E('div','ar big pop',w.w),E('p','',w.e+' '+w.t[LG.indexOf(U)]));if(U!='ar'){const p=E('p','say',w.r);p.dir='ltr';p.style.margin='auto';r.append(p)}m.textContent=t('ok');say(w.w);const h=btn('btn alt tts',t('hear'),()=>say(w.w));h.hidden=!voice;const a=E('div','act');a.append(h,btn('btn',t('next'),()=>{n=(n+1)%W.length;go()}));r.append(a)}}else m.textContent=t('no')});pool.append(b)});c.replaceChildren(E('p','',(n+1)+' / '+W.length+'  '+w.e),top,pool,m,r)};go()}},
+{i:'بَ',k:3,f:o=>mark(o,['a','i','u'])},
+{i:'بَا',k:4,f:o=>mark(o,['a','i','u'],1)},
+{i:'بً',k:5,f:o=>mark(o,['an','in','un'])},
+{i:'بّ',k:6,f:o=>mark(o,['sk','sh'])},
+{i:'١',k:7,f:o=>sur(o,1)},
+{i:'قل',k:8,f(o){const ch=E('div','chips'),b=E('div');const sh=(s,x)=>{off();ch.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y==x));b.replaceChildren();sur(b,s)};[112,108,103,110,113,114].forEach((s,i)=>{const x=btn('',N[s],y=>sh(s,y));x.lang='ar';ch.append(x);if(!i)queueMicrotask(()=>sh(s,x))});o.append(ch,b)}},
+{i:'★',k:9,f(o){let n=0,ok=0;const c=E('div');o.append(c);const kid=S.k;const q=()=>{if(n==10){c.replaceChildren(E('p','msg','★'.repeat(ok)),E('p','msg',t('sc',{a:ok})+(ok>7?'  '+t('ok'):'')));const a=E('div','act');a.append(btn('btn',t('again'),()=>{n=ok=0;q()}));c.append(a);if(ok>7){S.d[9]=1;save();head()}return}const pool=L.slice(0,28).map(l=>({l,z:Math.random()})).sort((a,b)=>a.z-b.z).slice(0,4).map(x=>x.l),w=pool[Math.random()*4|0],m=E('p','msg');let miss=0;const h=E('div','card');h.append(E('p','',(n+1)+' / 10  '+t('fd')),E('h3','',nm(w)+(U=='ar'||U=='ur'?'':' ('+w.s+')')));const a=E('div','act'),s=btn('btn alt tts',t('hear'),()=>say(AN[w.c]));s.hidden=!voice;a.append(s);h.append(a);const g=E('div','q');pool.forEach(l=>{const b=btn('',l.c,()=>{if(l==w){b.className='y pop';m.textContent=t('ok');g.querySelectorAll('button').forEach(x=>x.disabled=true);if(!miss)ok++;n++;setTimeout(()=>{if(c.isConnected)q()},900)}else{b.className='x';b.disabled=true;miss=1;m.textContent=t('no')}});g.append(b)});c.replaceChildren(h,g,m);say(AN[w.c])};q()}}];
+function mark(o,ms,long){let m=ms[0];const c=E('div','card'),ch=E('div','chips'),g=E('div','g');const sy=l=>{const x=C(l);if(long)return[l.c=='ء'&&m=='a'?'آ':(base(l,m)+MK[m]+{a:'ا',i:'ي',u:'و'}[m]),x+{a:'ā',i:'ī',u:'ū'}[m]];if(m=='sk')return['أَ'+(l.c=='ا'||l.c=='ء'?'أ':l.c)+'\u0652','a'+(l.c=='ء'?'ʾ':x)];if(m=='sh')return['أَ'+l.c+'\u0651\u064E','a'+x+'-'+x+'a'];let s=base(l,m)+MK[m];if(l.c=='ء')s='ء'+MK[m];else if(m=='an')s=l.c+MK[m]+'ا';return[s,x+m]};const dr=()=>{g.replaceChildren();const set=L.filter(l=>m=='sk'||m=='sh'?!'اء'.includes(l.c):l.c!='ا'||!/n$/.test(m)&&!long);set.forEach((l,i)=>{const[s,r]=sy(l),b=btn('','',x=>pick(l,x,1));b.append(E('b','',s),E('small','',r));g.append(b);if(!i)pick(l,b)})};const pick=(l,b,sp)=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));const[s,r]=sy(l);const p=E('h3','',r);p.dir='ltr';const h=btn('btn tts',t('hear'),()=>say(s));h.hidden=!voice;const a=E('div','act');a.append(h);c.replaceChildren(E('div','ar big pop',s),p,a);if(sp)say(s)};ms.forEach(x=>{const b=btn('',t(x),y=>{m=x;ch.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z==y));dr()});b.setAttribute('aria-pressed',x==m);ch.append(b)});o.append(ch,c,g);dr()}
+let Q=null;async function sur(o,s){try{Q??=await(await fetch('learn.json')).json()}catch{o.append(E('p','say',t('er')));return}let k=0;const f=F[s];Q.filter(v=>v.s==s).forEach(v=>{const d=E('div','ay'),w=E('div','words');v.ar.split(' ').forEach(x=>{const e=E('div');e.append(E('b','ar',x));if(f&&U!='ar'){e.append(E('i','',f.r.split('|')[k]),E('span','',f[U].split('|')[k]));e.lastChild.dir='auto'}k++;w.append(e)});d.append(w);if(U!='ar')d.append(E('p','',v[U]));const a=E('div','act');a.style.justifyContent='start';a.append(btn('btn',t('hear'),b=>ayah(v.s,v.a,b)));d.append(a);o.append(d)})}
+let cur=0;const head=()=>{const n=Object.keys(S.d).length;$('pb').style.width=n/9*100+'%';$('pt').textContent=t('pr',{a:n,b:9})};
+function draw(){off();SY?.cancel();const D=document.documentElement;D.lang=U;D.dir=U=='ur'||U=='ar'?'rtl':'ltr';document.body.className=S.k?'kids':'';$('lg').value=U;$('home').textContent=t('home');$('ti').textContent=t('ti');document.title='Noor Huda: '+t('ti');$('wA').textContent=t('ad');$('wK').textContent=t('kd');$('wA').setAttribute('aria-pressed',!S.k);$('wK').setAttribute('aria-pressed',!!S.k);head();const m=$('m');m.replaceChildren();const l=LS.find(x=>x.k==cur);if(l){m.append(btn('back',t('all'),()=>{location.hash=''}),E('h2','',l.k+'. '+t('l'+l.k)),E('p','say',t('s'+l.k)));const o=E('div');m.append(o);l.f(o);if(l.k<9){const a=E('div','act');a.style.marginTop='24px';a.append(btn('btn',t('done'),()=>{S.d[l.k]=1;save();location.hash=l.k+1}));m.append(a)}}else{const g=E('div','list');(S.k?[...LS]:LS).forEach(x=>{const b=btn(S.d[x.k]?'ok':'','',()=>{location.hash=x.k});const d=E('span','t');d.append(E('b','',x.k+'. '+t('l'+x.k)));b.append(E('span','n',S.d[x.k]?'✓':x.i),d);g.append(b)});m.append(g)}const n=E('p','note');n.id='nt';m.append(n);vo()}
+const rt=()=>{cur=+location.hash.slice(1)||0;draw();scrollTo(0,cur?$('m').offsetTop:0)};onhashchange=rt;
+$('lg').onchange=e=>{U=e.target.value;S.ui=U;save();if(M.ui){try{M=JSON.parse(localStorage.noor);M.ui=U;localStorage.noor=JSON.stringify(M)}catch{}}draw()};
+$('wA').onclick=()=>{S.k=0;save();draw()};$('wK').onclick=()=>{S.k=1;save();draw()};rt()}
+</script></body></html>

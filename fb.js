@@ -6,7 +6,7 @@ export async function start(cfg,providers){
   await auth.authStateReady();
   const make={google:()=>new U.GoogleAuthProvider,facebook:()=>new U.FacebookAuthProvider,apple:()=>new U.OAuthProvider('apple.com')};
   const kind=u=>({'google.com':'google','facebook.com':'facebook','apple.com':'apple'})[u.providerData[0]?.providerId]||'google';
-  const user=()=>{const u=auth.currentUser;return u?{id:u.uid,name:u.displayName||u.providerData[0]?.displayName||'Noor Huda',provider:kind(u)}:null};
+  const user=()=>{const u=auth.currentUser;return u?{id:u.uid,name:u.displayName||u.providerData[0]?.displayName||'Noor Huda',provider:kind(u),email:u.email||'',photo:u.photoURL||''}:null};
   const ref=()=>F.doc(db,'saves',auth.currentUser.uid),R=(status,o={})=>({ok:status<300,status,json:async()=>o});
   const api={
     me:async()=>R(200,{user:user(),providers}),

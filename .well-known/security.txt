@@ -1,4 +1,4 @@
 Contact: mailto:contact@noorhuda.com
 Expires: 2027-12-31T00:00:00.000Z
-Preferred-Languages: ur, en
+Preferred-Languages: en, ur, ar
 Canonical: https://noorhuda.com/.well-known/security.txt

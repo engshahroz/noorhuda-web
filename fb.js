@@ -45,7 +45,7 @@ export async function start(cfg,providers,rvOn,soon=[],cmOn=false){
   const cm=F.collection(db,'community'),cd=i=>F.doc(db,'community',i);
   const community=cmOn?{
     owner:()=>own,
-    list:async()=>(await F.getDocs(F.query(cm,F.where('ok','==',true),F.limit(100)))).docs.map(out),
+    list:async()=>{const q=[F.where('ok','==',true)];return(await F.getDocs(F.query(cm,...q,F.orderBy('at','desc'),F.limit(100))).catch(()=>F.getDocs(F.query(cm,...q,F.limit(100))))).docs.map(out)},
     wait:async()=>(await F.getDocs(F.query(cm,F.where('ok','==',false),F.limit(100)))).docs.map(out),
     add:async(n,t,b)=>F.setDoc(F.doc(cm),{n,t,b,uid:auth.currentUser.uid,ok:false,at:F.serverTimestamp(),c0:0,c1:0,c2:0,c3:0,c4:0,c5:0}),
     reply:async(i,k)=>{const w=F.writeBatch(db);w.set(F.doc(db,'community',i,'r',auth.currentUser.uid),{k});w.update(cd(i),{['c'+k]:F.increment(1)});return w.commit()},

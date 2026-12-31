@@ -11,6 +11,7 @@ It does not cover, and no claim is made over:
 - fonts: Amiri Quran, Amiri, Noto Naskh Arabic, Noto Nastaliq Urdu, and NH IndoPak, a renamed subset of Scheherazade New (SIL Open Font License 1.1)
 - Firebase sign-in library (Google)
 - weather data (MET Norway, CC BY 4.0) and map data and tiles (OpenStreetMap contributors, ODbL)
+- word timings for the recitation (`wt-*.json`): quran-align by Collin Fair (https://github.com/cpfair/quran-align), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); converted to our word numbering
 - photographs behind the home page, cropped and resized (folder `ph`):
   - `night-*`, `day-*`: Great Mosque of Mecca, Saudipics.com, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); our cropped versions are shared under the same licence
   - `tower-m`: Kaaba, Masjid Al Haram, Shahin Olakara, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

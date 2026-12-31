@@ -15,7 +15,7 @@ async function appCred(U,p){
   const l=(()=>{try{return JSON.parse(localStorage.noor).ui||''}catch{return''}})(),u='https://noorhuda.com/applogin.html#'+new URLSearchParams({p,l,k:b6(await crypto.subtle.exportKey('spki',k.publicKey))});
   const d=await new Promise(r=>{let t;const f=e=>{removeEventListener('nhlogin',f);document.removeEventListener('visibilitychange',v);clearTimeout(t);r(e?.detail||null)},v=()=>{clearTimeout(t);if(!document.hidden)t=setTimeout(f,4000)};addEventListener('nhlogin',f);document.addEventListener('visibilitychange',v);window.__nhWait=1;NHApp.login(window.__nh,u)});
   window.__nhWait=0;return d?toCred(U,await openCred(d)):null}
-export async function start(cfg,providers,rvOn,soon=[]){
+export async function start(cfg,providers,rvOn,soon=[],cmOn=false){
   const [A,U,F]=await Promise.all([import(V+'app.js'),import(V+'auth.js'),import(V+'firestore-lite.js')]);
   const app=A.initializeApp(cfg),auth=U.getAuth(app),db=F.getFirestore(app);
   await auth.authStateReady();
@@ -29,7 +29,7 @@ export async function start(cfg,providers,rvOn,soon=[]){
     get:async()=>{const d=await F.getDoc(ref());return R(200,d.exists()?{v:d.data().v,data:JSON.parse(d.data().body)}:{v:0,data:null})},
     data:async b=>{const r=ref();return F.runTransaction(db,async t=>{const d=await t.get(r),v=d.exists()?d.data().v:0;if(v!==b.v&&(v||b.v===0))return R(409);t.set(r,{v:v+1,body:JSON.stringify(b.data)});return R(200,{v:v+1})})},
     logout:async()=>{await U.signOut(auth);return R(200)},
-    delete:async()=>{const u=auth.currentUser;if(Date.now()-Date.parse(u.metadata.lastSignInTime)>24e4){if(window.NHApp){const c=await appCred(U,kind(u));if(!c)throw 0;await U.reauthenticateWithCredential(u,c)}else await U.reauthenticateWithPopup(u,make[kind(u)]())}await F.deleteDoc(ref());if(rvOn)await F.deleteDoc(F.doc(db,'reviews',u.uid));await U.deleteUser(u);return R(200)}
+    delete:async()=>{const u=auth.currentUser;if(Date.now()-Date.parse(u.metadata.lastSignInTime)>24e4){if(window.NHApp){const c=await appCred(U,kind(u));if(!c)throw 0;await U.reauthenticateWithCredential(u,c)}else await U.reauthenticateWithPopup(u,make[kind(u)]())}await F.deleteDoc(ref());if(rvOn)await F.deleteDoc(F.doc(db,'reviews',u.uid));if(community)await community.clear();await U.deleteUser(u);return R(200)}
   };
   const rv=F.collection(db,'reviews'),rd=i=>F.doc(db,'reviews',i),out=d=>({id:d.id,...d.data(),at:d.data().at?.toMillis?.()||0}),OWH='5e8549c6e5bfcde6bfe6ac1fc562b194b878314966f5990a5f4c9f29a7117599';
   const reviews={
@@ -41,10 +41,22 @@ export async function start(cfg,providers,rvOn,soon=[]){
     approve:async i=>F.updateDoc(rd(i),{ok:true}),
     remove:async i=>F.deleteDoc(rd(i))
   };
+  /* community: a message is seen by others only after the owner approves it; each person answers a message once */
+  const cm=F.collection(db,'community'),cd=i=>F.doc(db,'community',i);
+  const community=cmOn?{
+    owner:()=>own,
+    list:async()=>(await F.getDocs(F.query(cm,F.where('ok','==',true),F.limit(100)))).docs.map(out),
+    wait:async()=>(await F.getDocs(F.query(cm,F.where('ok','==',false),F.limit(100)))).docs.map(out),
+    add:async(n,t,b)=>F.setDoc(F.doc(cm),{n,t,b,uid:auth.currentUser.uid,ok:false,at:F.serverTimestamp(),c0:0,c1:0,c2:0,c3:0,c4:0,c5:0}),
+    reply:async(i,k)=>{const w=F.writeBatch(db);w.set(F.doc(db,'community',i,'r',auth.currentUser.uid),{k});w.update(cd(i),{['c'+k]:F.increment(1)});return w.commit()},
+    approve:async i=>F.updateDoc(cd(i),{ok:true}),
+    remove:async i=>F.deleteDoc(cd(i)),
+    clear:async()=>{for(const d of(await F.getDocs(F.query(cm,F.where('uid','==',auth.currentUser.uid),F.limit(300)))).docs)await F.deleteDoc(d.ref)}
+  }:null;
   /* the phone closed the app while the browser was open: finish the sign-in now */
   const late=async d=>{const c=toCred(U,await openCred(d));if(c)await U.signInWithCredential(auth,c)};
   if(window.NHApp){if(window.__nhLate){const d=window.__nhLate;window.__nhLate=null;await late(d).catch(()=>{})}}
-  return {reviews,
+  return {reviews,community,
     call:async(p,b)=>p!='me'&&!auth.currentUser?R(401):api[p](b),
     login:async p=>{try{if(window.NHApp){const c=await appCred(U,p);if(!c)return 'cancel';await U.signInWithCredential(auth,c);return 'ok'}await U.signInWithPopup(auth,make[p]());return 'ok'}catch(e){return /popup-closed|cancelled|user-cancel/.test(e.code)?'cancel':e.code=='auth/account-exists-with-different-credential'?'other':e.code=='auth/popup-blocked'?'popup':'fail'}}
   };

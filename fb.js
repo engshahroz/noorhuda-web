@@ -56,7 +56,9 @@ export async function start(cfg,providers,rvOn,soon=[],cmOn=false){
   /* the phone closed the app while the browser was open: finish the sign-in now */
   const late=async d=>{const c=toCred(U,await openCred(d));if(c)await U.signInWithCredential(auth,c)};
   if(window.NHApp){if(window.__nhLate){const d=window.__nhLate;window.__nhLate=null;await late(d).catch(()=>{})}}
-  return {reviews,community,
+  /* premium: written only by our server after the payment company confirms; a reader can only read his own */
+  const plan=async()=>{const u=auth.currentUser;if(!u)return 0;const d=await F.getDoc(F.doc(db,'premium',u.uid));return d.exists()&&Number(d.data().until)||0};
+  return {reviews,community,plan,
     call:async(p,b)=>p!='me'&&!auth.currentUser?R(401):api[p](b),
     login:async p=>{try{if(window.NHApp){const c=await appCred(U,p);if(!c)return 'cancel';await U.signInWithCredential(auth,c);return 'ok'}await U.signInWithPopup(auth,make[p]());return 'ok'}catch(e){return /popup-closed|cancelled|user-cancel/.test(e.code)?'cancel':e.code=='auth/account-exists-with-different-credential'?'other':e.code=='auth/popup-blocked'?'popup':'fail'}}
   };

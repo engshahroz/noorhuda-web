@@ -22,3 +22,4 @@ It does not cover, and no claim is made over:
 - list of Red Crescent and Red Cross societies (IFRC)
 - page drawing library pdf.js (Mozilla, Apache License 2.0, folder `pj`)
 - classic Arabic books: OpenITI (CC BY-NC-SA 4.0); layout changed, text kept. The files in `books` are shared under the same licence
+- Sahih Muslim numbers of the Abd al-Baqi edition (`mu.json`): fawazahmed0/hadith-api (public domain, Unlicense)

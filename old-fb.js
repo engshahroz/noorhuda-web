@@ -93,10 +93,18 @@ async function start(cfg, providers, rvOn, soon = [], cmOn = false) {
           await U.reauthenticateWithCredential(u, c);
         } else await U.reauthenticateWithPopup(u, make[kind(u)]());
       }
-      await F.deleteDoc(ref());
-      if (rvOn) await F.deleteDoc(F.doc(db, "reviews", u.uid));
-      if (community) await community.clear();
-      await U.deleteUser(u);
+      await u.getIdToken(true);
+      const r = ref(), old = await F.getDoc(r);
+      await F.deleteDoc(r);
+      try {
+        if (rvOn) await F.deleteDoc(F.doc(db, "reviews", u.uid));
+        if (community) await community.clear();
+        await U.deleteUser(u);
+      } catch (e) {
+        if (old.exists()) await F.setDoc(r, old.data()).catch(() => {
+        });
+        throw e;
+      }
       return R(200);
     }
   };
@@ -134,7 +142,11 @@ async function start(cfg, providers, rvOn, soon = [], cmOn = false) {
     approve: async (i) => F.updateDoc(cd(i), { ok: true }),
     remove: async (i) => F.deleteDoc(cd(i)),
     clear: async () => {
-      for (const d of (await F.getDocs(F.query(cm, F.where("uid", "==", auth.currentUser.uid), F.limit(300)))).docs) await F.deleteDoc(d.ref);
+      for (; ; ) {
+        const L = (await F.getDocs(F.query(cm, F.where("uid", "==", auth.currentUser.uid), F.limit(300)))).docs;
+        for (const d of L) await F.deleteDoc(d.ref);
+        if (L.length < 300) return;
+      }
     }
   } : null;
   const late = async (d) => {
@@ -159,6 +171,7 @@ async function start(cfg, providers, rvOn, soon = [], cmOn = false) {
     reviews,
     community,
     plan,
+    late,
     call: async (p, b) => p != "me" && !auth.currentUser ? R(401) : api[p](b),
     login: async (p) => {
       try {

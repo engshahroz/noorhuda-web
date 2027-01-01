@@ -29,7 +29,7 @@ export async function start(cfg,providers,rvOn,soon=[],cmOn=false){
     get:async()=>{const d=await F.getDoc(ref());return R(200,d.exists()?{v:d.data().v,data:JSON.parse(d.data().body)}:{v:0,data:null})},
     data:async b=>{const r=ref();return F.runTransaction(db,async t=>{const d=await t.get(r),v=d.exists()?d.data().v:0;if(v!==b.v&&(v||b.v===0))return R(409);t.set(r,{v:v+1,body:JSON.stringify(b.data)});return R(200,{v:v+1})})},
     logout:async()=>{await U.signOut(auth);return R(200)},
-    delete:async()=>{const u=auth.currentUser;if(Date.now()-Date.parse(u.metadata.lastSignInTime)>24e4){if(window.NHApp){const c=await appCred(U,kind(u));if(!c)throw 0;await U.reauthenticateWithCredential(u,c)}else await U.reauthenticateWithPopup(u,make[kind(u)]())}await F.deleteDoc(ref());if(rvOn)await F.deleteDoc(F.doc(db,'reviews',u.uid));if(community)await community.clear();await U.deleteUser(u);return R(200)}
+    delete:async()=>{const u=auth.currentUser;if(Date.now()-Date.parse(u.metadata.lastSignInTime)>24e4){if(window.NHApp){const c=await appCred(U,kind(u));if(!c)throw 0;await U.reauthenticateWithCredential(u,c)}else await U.reauthenticateWithPopup(u,make[kind(u)]())}await u.getIdToken(true);const r=ref(),old=await F.getDoc(r);await F.deleteDoc(r);try{if(rvOn)await F.deleteDoc(F.doc(db,'reviews',u.uid));if(community)await community.clear();await U.deleteUser(u)}catch(e){/* the account stays, so its saved data goes back */if(old.exists())await F.setDoc(r,old.data()).catch(()=>{});throw e}return R(200)}
   };
   const rv=F.collection(db,'reviews'),rd=i=>F.doc(db,'reviews',i),out=d=>({id:d.id,...d.data(),at:d.data().at?.toMillis?.()||0}),OWH='5e8549c6e5bfcde6bfe6ac1fc562b194b878314966f5990a5f4c9f29a7117599';
   const reviews={
@@ -51,14 +51,14 @@ export async function start(cfg,providers,rvOn,soon=[],cmOn=false){
     reply:async(i,k)=>{const w=F.writeBatch(db);w.set(F.doc(db,'community',i,'r',auth.currentUser.uid),{k});w.update(cd(i),{['c'+k]:F.increment(1)});return w.commit()},
     approve:async i=>F.updateDoc(cd(i),{ok:true}),
     remove:async i=>F.deleteDoc(cd(i)),
-    clear:async()=>{for(const d of(await F.getDocs(F.query(cm,F.where('uid','==',auth.currentUser.uid),F.limit(300)))).docs)await F.deleteDoc(d.ref)}
+    clear:async()=>{for(;;){const L=(await F.getDocs(F.query(cm,F.where('uid','==',auth.currentUser.uid),F.limit(300)))).docs;for(const d of L)await F.deleteDoc(d.ref);if(L.length<300)return}}
   }:null;
   /* the phone closed the app while the browser was open: finish the sign-in now */
   const late=async d=>{const c=toCred(U,await openCred(d));if(c)await U.signInWithCredential(auth,c)};
   if(window.NHApp){if(window.__nhLate){const d=window.__nhLate;window.__nhLate=null;await late(d).catch(()=>{})}}
   /* premium: written only by our server after the payment company confirms; a reader can only read his own */
   const plan=async()=>{const u=auth.currentUser;if(!u)return 0;const d=await F.getDoc(F.doc(db,'premium',u.uid));return d.exists()&&Number(d.data().until)||0};
-  return {reviews,community,plan,
+  return {reviews,community,plan,late,
     call:async(p,b)=>p!='me'&&!auth.currentUser?R(401):api[p](b),
     login:async p=>{try{if(window.NHApp){const c=await appCred(U,p);if(!c)return 'cancel';await U.signInWithCredential(auth,c);return 'ok'}await U.signInWithPopup(auth,make[p]());return 'ok'}catch(e){return /popup-closed|cancelled|user-cancel/.test(e.code)?'cancel':e.code=='auth/account-exists-with-different-credential'?'other':e.code=='auth/popup-blocked'?'popup':'fail'}}
   };
